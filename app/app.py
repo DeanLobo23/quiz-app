@@ -1,105 +1,102 @@
 import streamlit as st
 import time
 
-st.set_page_config(page_title="Choices & Champions", page_icon="🎮")
+st.set_page_config(page_title="Aesthetic Quiz 💜", page_icon="🎮")
 
-st.title("🎮 Choices & Champions 💜")
-st.markdown("### Answer all questions before time runs out ⏳")
+# ---------------- MUSIC ----------------
+st.markdown("""
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+""", unsafe_allow_html=True)
 
-# ---------------- TIMER ----------------
-TOTAL_TIME = 120  # seconds
-
-if "start_time" not in st.session_state:
+# ---------------- SESSION ----------------
+if "q_index" not in st.session_state:
+    st.session_state.q_index = 0
+    st.session_state.score = 0
     st.session_state.start_time = time.time()
 
-time_elapsed = int(time.time() - st.session_state.start_time)
-time_left = max(TOTAL_TIME - time_elapsed, 0)
-
-st.progress(time_left / TOTAL_TIME)
-st.write(f"⏳ Time Left: {time_left} seconds")
-
 # ---------------- QUESTIONS ----------------
-score = 0
+questions = [
+    ("Loved deeply or admired by many?", ["Loved deeply", "Admired by many"], None),
+    ("Relive memory or create new?", ["Relive", "Create new"], None),
+    ("Late-night talks or morning walks?", ["Late-night", "Morning"], None),
+    ("Letters or gifts?", ["Letters", "Gifts"], None),
+    ("Travel or home?", ["Travel", "Home"], None),
+    ("Rich or happy?", ["Rich", "Happy"], None),
+    ("Small circle or many friends?", ["Small circle", "Many friends"], None),
+    ("Movies or music?", ["Movies", "Music"], None),
+    ("Early or late?", ["Early", "Late"], None),
+    ("Risks or safe?", ["Risks", "Safe"], None),
+    ("Different life or same life?", ["Different life", "Same life"], None),
+    ("Afternoon or late-night movie?", ["Afternoon", "Late night"], None),
+    ("Bungalow or penthouse?", ["Bungalow", "Penthouse"], None),
+    ("Royden or Ansel?", ["Royden", "Ansel"], None),
+    ("Ireland or New York?", ["Ireland", "New York"], None),
+    ("What would Halle choose?", ["Tiramisu", "Cheesecake"], None),
+    ("Halle’s preference?", ["Korean cuisine", "Italian cuisine"], None),
 
-# WOULD YOU RATHER
-st.header("💖 Would You Rather")
+    ("BTS debuted under?", ["SM Entertainment", "Big Hit Entertainment"], "Big Hit Entertainment"),
+    ("Leader?", ["RM", "Suga"], "RM"),
+    ("Fandom name?", ["BLINK", "ARMY"], "ARMY"),
+    ("Golden Maknae?", ["Jungkook", "Jimin"], "Jungkook"),
+    ("First English single?", ["Butter", "Dynamite"], "Dynamite"),
+    ("Who said 'I purple you'?", ["V", "Jin"], "V"),
+    ("Members?", ["7", "8"], "7"),
+    ("Rapper & producer?", ["Suga", "Jin"], "Suga"),
+    ("Debut year?", ["2013", "2015"], "2013"),
+    ("Worldwide Handsome?", ["Jin", "RM"], "Jin"),
 
-st.radio("1. Loved deeply or admired by many?", ["Loved deeply", "Admired by many"])
-st.radio("2. Relive memory or create new?", ["Relive", "Create new"])
-st.radio("3. Late-night talks or morning walks?", ["Late-night", "Morning"])
-st.radio("4. Letters or gifts?", ["Letters", "Gifts"])
-st.radio("5. Travel or home?", ["Travel", "Home"])
-st.radio("6. Rich or happy?", ["Rich", "Happy"])
-st.radio("7. Small circle or many friends?", ["Small circle", "Many friends"])
-st.radio("8. Movies or music?", ["Movies", "Music"])
-st.radio("9. Early or late?", ["Early", "Late"])
-st.radio("10. Risks or safe?", ["Risks", "Safe"])
-st.radio("11. Different life or same life?", ["Different life", "Same life"])
-st.radio("12. Afternoon or late-night movie?", ["Afternoon", "Late night"])
-st.radio("13. Bungalow or penthouse?", ["Bungalow", "Penthouse"])
-st.radio("14. Royden or Ansel?", ["Royden", "Ansel"])
-st.radio("15. Ireland or New York?", ["Ireland", "New York"])
+    ("F1 stands for?", ["Formula 1", "Fast 1"], "Formula 1"),
+    ("Drivers per team?", ["2", "3"], "2"),
+    ("Race end flag?", ["Red flag", "Checkered flag"], "Checkered flag"),
+    ("Greatest driver?", ["Max Verstappen", "Neymar"], "Max Verstappen"),
+    ("Safety gear?", ["Racing suit & helmet", "Jacket & cap"], "Racing suit & helmet"),
+]
 
-# HALLE
-st.header("🎂 Halle Special")
+TOTAL = len(questions)
 
-st.radio("16. What would Halle choose?", ["Tiramisu", "Cheesecake"])
-st.radio("17. Halle’s preference?", ["Korean cuisine", "Italian cuisine"])
+# ---------------- TIMER ----------------
+TOTAL_TIME = 180
+time_left = int(TOTAL_TIME - (time.time() - st.session_state.start_time))
 
-# BTS
-st.header("🎤 BTS")
+st.progress(st.session_state.q_index / TOTAL)
+st.write(f"⏳ Time left: {max(time_left,0)}s")
 
-b1 = st.radio("18. BTS debuted under?", ["SM Entertainment", "Big Hit Entertainment"])
-b2 = st.radio("19. Leader?", ["RM", "Suga"])
-b3 = st.radio("20. Fandom name?", ["BLINK", "ARMY"])
-b4 = st.radio("21. Golden Maknae?", ["Jungkook", "Jimin"])
-b5 = st.radio("22. First English single?", ["Butter", "Dynamite"])
-b6 = st.radio("23. Who said 'I purple you'?", ["V", "Jin"])
-b7 = st.radio("24. Members?", ["7", "8"])
-b8 = st.radio("25. Rapper & producer?", ["Suga", "Jin"])
-b9 = st.radio("26. Debut year?", ["2013", "2015"])
-b10 = st.radio("27. Worldwide Handsome?", ["Jin", "RM"])
+# ---------------- QUIZ ----------------
+if st.session_state.q_index < TOTAL:
 
-# F1
-st.header("🏎️ F1")
+    q, options, answer = questions[st.session_state.q_index]
 
-f1 = st.radio("28. F1 stands for?", ["Formula 1", "Fast 1"])
-f2 = st.radio("29. Drivers per team?", ["2", "3"])
-f3 = st.radio("30. Race end flag?", ["Red flag", "Checkered flag"])
-f4 = st.radio("31. Greatest driver?", ["Max Verstappen", "Neymar"])
-f5 = st.radio("32. Safety gear?", ["Racing suit & helmet", "Jacket & cap"])
+    st.markdown(f"## Q{st.session_state.q_index + 1}: {q}")
 
-# ---------------- SUBMIT ----------------
-if st.button("Submit 🎯") or time_left == 0:
+    choice = st.radio("Choose one:", options, key=st.session_state.q_index)
 
-    score = 0
+    if st.button("Next ➡️"):
 
-    # BTS scoring
-    if b1 == "Big Hit Entertainment": score += 2
-    if b2 == "RM": score += 2
-    if b3 == "ARMY": score += 2
-    if b4 == "Jungkook": score += 2
-    if b5 == "Dynamite": score += 2
-    if b6 == "V": score += 2
-    if b7 == "7": score += 2
-    if b8 == "Suga": score += 2
-    if b9 == "2013": score += 2
-    if b10 == "Jin": score += 2
+        # score only if answer exists
+        if answer and choice == answer:
+            st.session_state.score += 1
 
-    # F1 scoring
-    if f1 == "Formula 1": score += 3
-    if f2 == "2": score += 3
-    if f3 == "Checkered flag": score += 3
-    if f4 == "Max Verstappen": score += 3
-    if f5 == "Racing suit & helmet": score += 3
+        st.session_state.q_index += 1
 
-    st.subheader(f"🎉 Your Score: {score}")
+# ---------------- RESULT ----------------
+else:
+    st.title("🎉 Quiz Completed!")
 
-    if score <= 20:
+    score = st.session_state.score
+    st.subheader(f"Your Score: {score}")
+
+    if score <= 10:
         st.success("💕 Soft Heart")
-    elif score <= 40:
+    elif score <= 20:
         st.success("👑 Main Character")
     else:
         st.success("🏆 Ultimate Champion")
 
     st.balloons()
+
+    if st.button("Restart 🔄"):
+        st.session_state.q_index = 0
+        st.session_state.score = 0
+        st.session_state.start_time = time.time()
